@@ -13,6 +13,10 @@ class QuoteCardGenerator {
       { name: 'light', bg: '#f8fafc', text: '#1f2937' }
     ];
     this.currentTheme = 0;
+    // 连续按键检测
+    this.keyPressCount = 0;
+    this.keyPressTimer = null;
+    this.keyPressTimeout = 1000; // 1秒内连续按键有效
     this.init();
   }
 
