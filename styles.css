@@ -1,0 +1,346 @@
+/* 网页划词分享卡片 - 样式文件 */
+/* 现代化设计，支持主题切换和动画效果 */
+
+/* 卡片遮罩层 */
+.quote-card-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999999;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.quote-card-overlay.quote-card-show {
+  opacity: 1;
+}
+
+.quote-card-overlay.quote-card-hide {
+  opacity: 0;
+}
+
+/* 主卡片容器 */
+.quote-card {
+  width: 450px;
+  max-width: 90vw;
+  min-height: 300px;
+  background-color: #1a1a1a;
+  color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  padding: 24px;
+  position: relative;
+  transform: scale(0.9) translateY(20px);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+.quote-card-show .quote-card {
+  transform: scale(1) translateY(0);
+}
+
+.quote-card-hide .quote-card {
+  transform: scale(0.9) translateY(20px);
+}
+
+/* 卡片头部 */
+.quote-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.quote-card-title {
+  font-size: 18px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.quote-card-close {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  opacity: 0.7;
+}
+
+.quote-card-close:hover {
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: scale(1.1);
+}
+
+/* 卡片内容区域 */
+.quote-card-content {
+  margin-bottom: 24px;
+}
+
+.quote-card-text {
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 16px;
+  padding: 16px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  border-left: 4px solid rgba(255, 255, 255, 0.3);
+  min-height: 60px;
+  outline: none;
+  transition: all 0.2s ease;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.quote-card-text:focus {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-left-color: rgba(255, 255, 255, 0.5);
+}
+
+.quote-card-source {
+  font-size: 14px;
+  opacity: 0.6;
+  text-align: right;
+  font-style: italic;
+}
+
+/* 操作按钮区域 */
+.quote-card-actions {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  justify-content: center;
+}
+
+.quote-card-btn {
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: inherit;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(10px);
+}
+
+.quote-card-btn:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+.quote-card-btn:active {
+  transform: translateY(0);
+}
+
+/* 主题选择器 */
+.quote-card-themes {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.quote-card-theme {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+  position: relative;
+}
+
+.quote-card-theme:hover {
+  transform: scale(1.1);
+}
+
+.quote-card-theme.active {
+  border-color: #ffffff !important;
+  transform: scale(1.15);
+}
+
+.quote-card-theme:nth-child(1) {
+  background-color: #1a1a1a;
+}
+
+.quote-card-theme:nth-child(2) {
+  background-color: #1e3a8a;
+}
+
+.quote-card-theme:nth-child(3) {
+  background-color: #0ea5e9;
+}
+
+.quote-card-theme:nth-child(4) {
+  background-color: #ea580c;
+}
+
+.quote-card-theme:nth-child(5) {
+  background-color: #f8fafc;
+}
+
+/* 提示消息 */
+.quote-card-toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background-color: #333;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 1000000;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.quote-card-toast-show {
+  transform: translateX(0);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .quote-card {
+    width: 95vw;
+    padding: 20px;
+    margin: 20px;
+  }
+  
+  .quote-card-text {
+    font-size: 15px;
+    padding: 12px;
+  }
+  
+  .quote-card-actions {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  .quote-card-btn {
+    flex: 1;
+    min-width: 80px;
+  }
+  
+  .quote-card-themes {
+    gap: 8px;
+  }
+  
+  .quote-card-theme {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .quote-card {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+    margin: 0;
+  }
+  
+  .quote-card-overlay {
+    padding: 0;
+  }
+}
+
+/* 深色主题特定样式 */
+.quote-card[style*="#1a1a1a"] .quote-card-text {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* 浅色主题特定样式 */
+.quote-card[style*="#f8fafc"] .quote-card-text {
+  background-color: rgba(0, 0, 0, 0.05);
+  border-left-color: rgba(0, 0, 0, 0.3);
+}
+
+.quote-card[style*="#f8fafc"] .quote-card-header {
+  border-bottom-color: rgba(0, 0, 0, 0.1);
+}
+
+.quote-card[style*="#f8fafc"] .quote-card-themes {
+  border-top-color: rgba(0, 0, 0, 0.1);
+}
+
+.quote-card[style*="#f8fafc"] .quote-card-btn {
+  background-color: rgba(0, 0, 0, 0.1);
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+.quote-card[style*="#f8fafc"] .quote-card-btn:hover {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-color: rgba(0, 0, 0, 0.3);
+}
+
+.quote-card[style*="#f8fafc"] .quote-card-text:focus {
+  background-color: rgba(0, 0, 0, 0.08);
+  border-left-color: rgba(0, 0, 0, 0.5);
+}
+
+/* 动画关键帧 */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 无障碍支持 */
+@media (prefers-reduced-motion: reduce) {
+  .quote-card,
+  .quote-card-overlay,
+  .quote-card-btn,
+  .quote-card-theme,
+  .quote-card-toast {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* 高对比度模式支持 */
+@media (prefers-contrast: high) {
+  .quote-card {
+    border: 2px solid;
+  }
+  
+  .quote-card-btn {
+    border-width: 2px;
+  }
+  
+  .quote-card-theme {
+    border-width: 3px;
+  }
+}

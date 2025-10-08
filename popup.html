@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>网页划词分享卡片</title>
+  <style>
+    body {
+      width: 300px;
+      padding: 20px;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    
+    .subtitle {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+    
+    .instructions {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      backdrop-filter: blur(10px);
+    }
+    
+    .instruction-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+    
+    .instruction-item:last-child {
+      margin-bottom: 0;
+    }
+    
+    .step-number {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 12px;
+      font-weight: bold;
+      font-size: 12px;
+    }
+    
+    .shortcut {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    
+    .shortcut-key {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-weight: bold;
+    }
+    
+    .features {
+      font-size: 12px;
+      opacity: 0.8;
+      line-height: 1.5;
+    }
+    
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0;
+    }
+    
+    .feature-list li {
+      margin-bottom: 4px;
+    }
+    
+    .feature-list li:before {
+      content: "✓ ";
+      color: #4ade80;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">📝 分享卡片</div>
+    <div class="subtitle">网页划词生成精美卡片</div>
+  </div>
+  
+  <div class="instructions">
+    <div class="instruction-item">
+      <div class="step-number">1</div>
+      <div>在网页上选择任意文本</div>
+    </div>
+    <div class="instruction-item">
+      <div class="step-number">2</div>
+      <div>按下快捷键生成卡片</div>
+    </div>
+    <div class="instruction-item">
+      <div class="step-number">3</div>
+      <div>编辑内容并选择主题</div>
+    </div>
+    <div class="instruction-item">
+      <div class="step-number">4</div>
+      <div>复制或下载分享</div>
+    </div>
+  </div>
+  
+  <div class="shortcut">
+    <div style="margin-bottom: 8px;">快捷键</div>
+    <div class="shortcut-key">Ctrl + Shift + C</div>
+    <div style="font-size: 12px; margin-top: 4px; opacity: 0.8;">
+      Mac: Cmd + Shift + C
+    </div>
+  </div>
+  
+  <div class="features">
+    <div style="font-weight: bold; margin-bottom: 8px;">功能特色</div>
+    <ul class="feature-list">
+      <li>5种精美主题色</li>
+      <li>内容可编辑</li>
+      <li>一键复制文本</li>
+      <li>导出高清图片</li>
+      <li>响应式设计</li>
+    </ul>
+  </div>
+</body>
+</html>
