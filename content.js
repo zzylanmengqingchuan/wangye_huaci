@@ -59,15 +59,69 @@ class QuoteCardGenerator {
 
   // 处理键盘事件
   handleKeydown(event) {
-    // Ctrl+Shift+C 或 Cmd+Shift+C 创建卡片
-    if ((event.ctrlKey || event.metaKey) && event.shiftKey && event.key === 'C') {
-      event.preventDefault();
-      this.createCard();
+    // 连续四次按 C 键创建卡片
+    if (event.key === 'c' || event.key === 'C') {
+      // 如果不是在输入框中按键，才处理
+      if (!this.isInInputElement(event.target)) {
+        event.preventDefault();
+        this.handleCKeyPress();
+      }
     }
     
     // ESC 键关闭卡片
     if (event.key === 'Escape' && this.currentCard) {
       this.closeCard();
+    }
+  }
+
+  // 检查是否在输入元素中
+  isInInputElement(element) {
+    const inputElements = ['INPUT', 'TEXTAREA', 'SELECT'];
+    return inputElements.includes(element.tagName) || 
+           element.contentEditable === 'true' ||
+           element.isContentEditable;
+  }
+
+  // 处理连续按 C 键
+  handleCKeyPress() {
+    // 清除之前的定时器
+    if (this.keyPressTimer) {
+      clearTimeout(this.keyPressTimer);
+    }
+
+    // 增加按键计数
+    this.keyPressCount++;
+
+    // 如果达到4次，创建卡片
+    if (this.keyPressCount >= 4) {
+      this.createCard();
+      this.resetKeyPressCount();
+      return;
+    }
+
+    // 设置定时器，超时后重置计数
+    this.keyPressTimer = setTimeout(() => {
+      this.resetKeyPressCount();
+    }, this.keyPressTimeout);
+
+    // 显示提示信息
+    this.showKeyPressHint();
+  }
+
+  // 重置按键计数
+  resetKeyPressCount() {
+    this.keyPressCount = 0;
+    if (this.keyPressTimer) {
+      clearTimeout(this.keyPressTimer);
+      this.keyPressTimer = null;
+    }
+  }
+
+  // 显示按键提示
+  showKeyPressHint() {
+    const remaining = 4 - this.keyPressCount;
+    if (remaining > 0) {
+      this.showToast(`再按 ${remaining} 次 C 键创建卡片`);
     }
   }
 
