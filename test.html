@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>插件测试页面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .test-text {
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .instructions {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #2196f3;
+        }
+        .highlight {
+            background: yellow;
+            padding: 2px 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 插件功能测试页面</h1>
+    
+    <div class="instructions">
+        <h3>📋 测试步骤：</h3>
+        <ol>
+            <li>确保浏览器插件已安装并启用</li>
+            <li>用鼠标选择下面的任意文字</li>
+            <li><strong>连续快速按4次 C 键</strong>（1秒内）</li>
+            <li>应该会出现分享卡片</li>
+        </ol>
+    </div>
+
+    <div class="test-text">
+        <h3>📝 测试文本1：</h3>
+        <p>这是一段用于测试的文字。请选择这段文字，然后连续按4次C键来测试插件功能。如果一切正常，应该会弹出一个精美的分享卡片。</p>
+    </div>
+
+    <div class="test-text">
+        <h3>🌟 测试文本2：</h3>
+        <p>成功不是终点，失败不是致命的，继续前进的勇气才是最重要的。</p>
+    </div>
+
+    <div class="test-text">
+        <h3>💡 测试文本3：</h3>
+        <p>技术的进步不在于复杂，而在于简单。最好的解决方案往往是最简洁的。</p>
+    </div>
+
+    <h3>🔧 调试信息：</h3>
+    <p>如果功能不工作，请：</p>
+    <ul>
+        <li>检查浏览器控制台是否有错误信息</li>
+        <li>确认插件已正确加载</li>
+        <li>尝试重新加载插件</li>
+        <li>确保不是在输入框中按键</li>
+    </ul>
+
+    <input type="text" placeholder="在这个输入框中按C键不会触发插件" style="width: 100%; padding: 10px; margin: 10px 0;">
+    
+    <!-- 引入插件代码 -->
+    <script src="content.js"></script>
+    
+    <script>
+        // 页面加载完成后的调试信息
+        window.addEventListener('load', function() {
+            console.log('📄 页面加载完成');
+            console.log('🔍 检查 QuoteCardGenerator:', typeof window.QuoteCardGenerator);
+            console.log('🔍 检查实例:', typeof window.quoteCardGeneratorInstance);
+            
+            // 延迟检查，确保插件完全加载
+            setTimeout(() => {
+                console.log('🔍 延迟检查 QuoteCardGenerator:', typeof window.QuoteCardGenerator);
+                console.log('🔍 延迟检查实例:', typeof window.quoteCardGeneratorInstance);
+                
+                if (window.quoteCardGeneratorInstance) {
+                    console.log('✅ 插件实例存在，尝试调用方法');
+                    console.log('🔍 实例方法:', Object.getOwnPropertyNames(Object.getPrototypeOf(window.quoteCardGeneratorInstance)));
+                }
+            }, 1000);
+            
+            // 添加测试按钮
+            const testButton = document.createElement('button');
+            testButton.textContent = '🧪 测试创建卡片';
+            testButton.style.cssText = 'padding: 10px 20px; background: #2196f3; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 10px 0; font-size: 16px;';
+            testButton.onclick = function() {
+                console.log('🧪 手动测试按钮被点击');
+                if (window.QuoteCardGenerator) {
+                    console.log('✅ QuoteCardGenerator 类存在');
+                    // 尝试手动创建卡片
+                    const generator = new window.QuoteCardGenerator();
+                    generator.selectedText = '这是通过测试按钮创建的卡片';
+                    generator.createCard();
+                } else {
+                    console.error('❌ QuoteCardGenerator 类不存在');
+                }
+            };
+            document.body.appendChild(testButton);
+            
+            // 添加模拟按键测试按钮
+            const keyTestButton = document.createElement('button');
+            keyTestButton.textContent = '⌨️ 模拟4次C键';
+            keyTestButton.style.cssText = 'padding: 10px 20px; background: #4caf50; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 10px; font-size: 16px;';
+            keyTestButton.onclick = testKeySequence;
+            document.body.appendChild(keyTestButton);
+        });
+
+        // 监听C键按下事件
+        let cKeyCount = 0;
+        let cKeyTimer = null;
+        
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'c' || e.key === 'C') {
+                cKeyCount++;
+                console.log(`⌨️ C键按下次数: ${cKeyCount}`);
+                
+                // 清除之前的计时器
+                if (cKeyTimer) {
+                    clearTimeout(cKeyTimer);
+                }
+                
+                // 设置新的计时器，1秒后重置计数
+                cKeyTimer = setTimeout(() => {
+                    cKeyCount = 0;
+                }, 1000);
+            }
+        });
+
+        // 监听文本选择
+        document.addEventListener('mouseup', function() {
+            const selectedText = window.getSelection().toString();
+            if (selectedText) {
+                console.log('📝 选中文本:', selectedText);
+            }
+        });
+
+        // 手动测试函数
+        function testCreateCard() {
+            console.log('🧪 手动测试创建卡片');
+            if (window.quoteCardGeneratorInstance) {
+                // 设置一些测试文本
+                window.quoteCardGeneratorInstance.selectedText = '这是手动测试的文本内容';
+                window.quoteCardGeneratorInstance.createCard();
+            } else {
+                console.error('❌ 插件实例不存在');
+            }
+        }
+
+        function testKeySequence() {
+            console.log('🧪 模拟连续按4次C键');
+            if (window.quoteCardGeneratorInstance) {
+                // 模拟快捷键序列
+                window.quoteCardGeneratorInstance.cKeyCount = 4;
+                window.quoteCardGeneratorInstance.handleKeySequence();
+            } else {
+                console.error('❌ 插件实例不存在');
+            }
+        }
+    </script>
+</body>
+</html>
