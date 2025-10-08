@@ -984,33 +984,32 @@ class QuoteCardGenerator {
     const theme = this.themes[this.currentTheme];
     
     // 绘制背景渐变
-    const gradient = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+    const gradient = ctx.createLinearGradient(0, 0, rect.width, actualHeight);
     
-    // 解析渐变色
-    if (theme.bg.includes('linear-gradient')) {
-      // 简化处理，使用主色调
-      if (theme.bg.includes('#667eea')) {
-        gradient.addColorStop(0, '#667eea');
-        gradient.addColorStop(1, '#764ba2');
-      } else if (theme.bg.includes('#f093fb')) {
-        gradient.addColorStop(0, '#f093fb');
-        gradient.addColorStop(1, '#f5576c');
-      } else if (theme.bg.includes('#4facfe')) {
-        gradient.addColorStop(0, '#4facfe');
-        gradient.addColorStop(1, '#00f2fe');
-      } else if (theme.bg.includes('#43e97b')) {
-        gradient.addColorStop(0, '#43e97b');
-        gradient.addColorStop(1, '#38f9d7');
-      } else if (theme.bg.includes('#fa709a')) {
-        gradient.addColorStop(0, '#fa709a');
-        gradient.addColorStop(1, '#fee140');
-      } else if (theme.bg.includes('#a8edea')) {
-        gradient.addColorStop(0, '#a8edea');
-        gradient.addColorStop(1, '#fed6e3');
-      } else {
-        gradient.addColorStop(0, '#667eea');
-        gradient.addColorStop(1, '#764ba2');
+    // 解析渐变色 - 从CSS linear-gradient字符串中提取颜色
+    const parseGradientColors = (gradientStr) => {
+      // 匹配所有十六进制颜色代码
+      const colorMatches = gradientStr.match(/#[0-9a-fA-F]{6}/g);
+      if (colorMatches && colorMatches.length >= 2) {
+        return {
+          start: colorMatches[0],
+          middle: colorMatches[1] || colorMatches[0],
+          end: colorMatches[colorMatches.length - 1]
+        };
       }
+      // 默认颜色（不应该到达这里）
+      return { start: '#667eea', middle: '#764ba2', end: '#667eea' };
+    };
+    
+    if (theme.bg.includes('linear-gradient')) {
+      const colors = parseGradientColors(theme.bg);
+      gradient.addColorStop(0, colors.start);
+      gradient.addColorStop(0.5, colors.middle);
+      gradient.addColorStop(1, colors.end);
+    } else {
+      // 如果不是渐变，使用纯色
+      gradient.addColorStop(0, theme.bg);
+      gradient.addColorStop(1, theme.bg);
     }
     
     // 绘制圆角背景
@@ -1037,11 +1036,11 @@ class QuoteCardGenerator {
     ctx.stroke();
     
     // 绘制头部图标和标题
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+    ctx.fillStyle = theme.text;
     ctx.font = '24px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
     ctx.fillText('💬', 40, 65);
     
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+    ctx.fillStyle = theme.text;
     ctx.font = 'bold 18px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
     ctx.fillText('Learning Card', 75, 65);
     
@@ -1051,7 +1050,12 @@ class QuoteCardGenerator {
     ctx.shadowBlur = 4;
     ctx.shadowOffsetX = 2;
     ctx.shadowOffsetY = 2;
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
+    // 使用主题文字颜色的半透明版本
+    const textColor = theme.text;
+    const rgbaQuote = textColor.startsWith('#') ? 
+      `rgba(${parseInt(textColor.slice(1,3), 16)}, ${parseInt(textColor.slice(3,5), 16)}, ${parseInt(textColor.slice(5,7), 16)}, 0.3)` : 
+      textColor.replace('rgb', 'rgba').replace(')', ', 0.3)');
+    ctx.fillStyle = rgbaQuote;
     ctx.font = '48px Georgia, serif';
     ctx.fillText('"', 48, 140);
     ctx.restore();
@@ -1062,7 +1066,7 @@ class QuoteCardGenerator {
     ctx.shadowBlur = 2;
     ctx.shadowOffsetX = 1;
     ctx.shadowOffsetY = 1;
-    ctx.fillStyle = 'white';
+    ctx.fillStyle = theme.text;
     ctx.font = '18px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
     
     const finalLines = this.wrapText(ctx, text, rect.width - 80);
@@ -1078,7 +1082,11 @@ class QuoteCardGenerator {
     ctx.shadowBlur = 1;
     ctx.shadowOffsetX = 1;
     ctx.shadowOffsetY = 1;
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+    // 使用主题文字颜色的半透明版本
+    const rgbaSource = textColor.startsWith('#') ? 
+      `rgba(${parseInt(textColor.slice(1,3), 16)}, ${parseInt(textColor.slice(3,5), 16)}, ${parseInt(textColor.slice(5,7), 16)}, 0.7)` : 
+      textColor.replace('rgb', 'rgba').replace(')', ', 0.7)');
+    ctx.fillStyle = rgbaSource;
     ctx.font = 'italic 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
     ctx.textAlign = 'right';
     ctx.fillText(`— ${window.location.hostname}`, rect.width - 40, actualHeight - 40);
